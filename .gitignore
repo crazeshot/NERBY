@@ -22,6 +22,7 @@ frontend/.env.local
 # Build outputs
 frontend/dist/
 frontend/dist-ssr/
+backend/staticfiles/
 
 # Uploaded media (local development)
 backend/media/

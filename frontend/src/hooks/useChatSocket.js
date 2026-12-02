@@ -1,9 +1,31 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export function buildWebSocketUrl(path) {
-  const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
   const normalized = path.startsWith('/') ? path : `/${path}`;
-  return `${protocol}://${window.location.host}${normalized}`;
+  const isPageHttps = window.location.protocol === 'https:';
+  const configuredBase = (import.meta.env.VITE_WS_URL || '')
+    .trim()
+    .replace(/\/+$/, '');
+
+  if (!configuredBase) {
+    const protocol = isPageHttps ? 'wss' : 'ws';
+    return `${protocol}://${window.location.host}${normalized}`;
+  }
+
+  let wsBase = configuredBase;
+  if (wsBase.startsWith('https://')) {
+    wsBase = `wss://${wsBase.slice('https://'.length)}`;
+  } else if (wsBase.startsWith('http://')) {
+    wsBase = `${isPageHttps ? 'wss' : 'ws'}://${wsBase.slice('http://'.length)}`;
+  } else if (wsBase.startsWith('ws://')) {
+    if (isPageHttps) {
+      wsBase = `wss://${wsBase.slice('ws://'.length)}`;
+    }
+  } else if (!wsBase.startsWith('wss://')) {
+    wsBase = `${isPageHttps ? 'wss' : 'ws'}://${wsBase}`;
+  }
+
+  return `${wsBase}${normalized}`;
 }
 
 /**

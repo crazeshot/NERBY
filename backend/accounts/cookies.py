@@ -1,12 +1,17 @@
 from django.conf import settings
 
 
-def set_auth_cookies(response, access_token: str, refresh_token: str, remember_me: bool = True):
+def set_auth_cookies(
+    response, access_token: str, refresh_token: str, remember_me: bool = True
+):
     """Attach short-lived access and refresh JWTs as HttpOnly cookies."""
-    secure = not settings.DEBUG
-    samesite = settings.AUTH_COOKIE_SAMESITE
+    secure = getattr(settings, 'AUTH_COOKIE_SECURE', not settings.DEBUG)
+    samesite = getattr(settings, 'AUTH_COOKIE_SAMESITE', 'Lax')
+    domain = getattr(settings, 'AUTH_COOKIE_DOMAIN', None)
 
-    access_max_age = int(settings.SIMPLE_JWT['ACCESS_TOKEN_LIFETIME'].total_seconds())
+    access_max_age = int(
+        settings.SIMPLE_JWT['ACCESS_TOKEN_LIFETIME'].total_seconds()
+    )
     refresh_max_age = (
         int(settings.SIMPLE_JWT['REFRESH_TOKEN_LIFETIME'].total_seconds())
         if remember_me
@@ -20,6 +25,7 @@ def set_auth_cookies(response, access_token: str, refresh_token: str, remember_m
         httponly=True,
         secure=secure,
         samesite=samesite,
+        domain=domain,
         path='/',
     )
     response.set_cookie(
@@ -29,19 +35,24 @@ def set_auth_cookies(response, access_token: str, refresh_token: str, remember_m
         httponly=True,
         secure=secure,
         samesite=samesite,
+        domain=domain,
         path='/',
     )
 
 
 def clear_auth_cookies(response):
-    """Clear authentication cookies from the browser."""
+    """Clear authentication cookies from the browser matching domain/SameSite settings."""
+    samesite = getattr(settings, 'AUTH_COOKIE_SAMESITE', 'Lax')
+    domain = getattr(settings, 'AUTH_COOKIE_DOMAIN', None)
     response.delete_cookie(
         key=settings.AUTH_COOKIE_ACCESS,
         path='/',
-        samesite=settings.AUTH_COOKIE_SAMESITE,
+        domain=domain,
+        samesite=samesite,
     )
     response.delete_cookie(
         key=settings.AUTH_COOKIE_REFRESH,
         path='/',
-        samesite=settings.AUTH_COOKIE_SAMESITE,
+        domain=domain,
+        samesite=samesite,
     )
