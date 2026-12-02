@@ -263,3 +263,62 @@ class AuthenticationFlowTests(APITestCase):
             format='json',
         )
         self.assertEqual(new_login.status_code, status.HTTP_200_OK)
+
+    @override_settings(
+        CORS_ALLOWED_ORIGINS=['https://nerby-theta.vercel.app'],
+        CSRF_TRUSTED_ORIGINS=['https://nerby-theta.vercel.app'],
+        AUTH_COOKIE_SECURE=True,
+        AUTH_COOKIE_SAMESITE='None',
+        CSRF_COOKIE_SECURE=True,
+        CSRF_COOKIE_SAMESITE='None',
+        SESSION_COOKIE_SECURE=True,
+        SESSION_COOKIE_SAMESITE='None',
+    )
+    def test_cross_origin_vercel_cors_csrf_and_cookie_attributes(self):
+        origin = 'https://nerby-theta.vercel.app'
+        csrf_res = self.client.get(
+            reverse('accounts:csrf'),
+            HTTP_ORIGIN=origin,
+        )
+        self.assertEqual(csrf_res.status_code, status.HTTP_200_OK)
+        self.assertEqual(csrf_res.headers.get('Access-Control-Allow-Origin'), origin)
+        self.assertEqual(
+            csrf_res.headers.get('Access-Control-Allow-Credentials'), 'true'
+        )
+        csrf_token = csrf_res.data['csrfToken']
+        self.assertEqual(csrf_res.cookies['csrftoken']['samesite'], 'None')
+        self.assertTrue(csrf_res.cookies['csrftoken']['secure'])
+
+        reg_res = self.client.post(
+            self.register_url,
+            self.user_payload,
+            format='json',
+            HTTP_ORIGIN=origin,
+            HTTP_X_CSRFTOKEN=csrf_token,
+        )
+        self.assertEqual(reg_res.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(
+            reg_res.cookies[settings.AUTH_COOKIE_ACCESS]['samesite'], 'None'
+        )
+        self.assertTrue(reg_res.cookies[settings.AUTH_COOKIE_ACCESS]['secure'])
+        self.assertTrue(reg_res.cookies[settings.AUTH_COOKIE_ACCESS]['httponly'])
+
+        me_res = self.client.get(self.me_url, HTTP_ORIGIN=origin)
+        self.assertEqual(me_res.status_code, status.HTTP_200_OK)
+        self.assertEqual(me_res.data['user']['email'], 'aarav@example.com')
+
+        new_csrf = self.client.get(
+            reverse('accounts:csrf'), HTTP_ORIGIN=origin
+        ).data['csrfToken']
+        logout_res = self.client.post(
+            self.logout_url,
+            {},
+            format='json',
+            HTTP_ORIGIN=origin,
+            HTTP_X_CSRFTOKEN=new_csrf,
+        )
+        self.assertEqual(logout_res.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            logout_res.cookies[settings.AUTH_COOKIE_ACCESS]['samesite'], 'None'
+        )
+

@@ -13,16 +13,26 @@ export function buildWebSocketUrl(path) {
   }
 
   let wsBase = configuredBase;
-  if (wsBase.startsWith('https://')) {
-    wsBase = `wss://${wsBase.slice('https://'.length)}`;
-  } else if (wsBase.startsWith('http://')) {
-    wsBase = `${isPageHttps ? 'wss' : 'ws'}://${wsBase.slice('http://'.length)}`;
-  } else if (wsBase.startsWith('ws://')) {
-    if (isPageHttps) {
-      wsBase = `wss://${wsBase.slice('ws://'.length)}`;
+  if (/^https?:\/\//i.test(wsBase) || /^wss?:\/\//i.test(wsBase)) {
+    try {
+      const normalizedHttp = wsBase
+        .replace(/^wss:\/\//i, 'https://')
+        .replace(/^ws:\/\//i, 'http://');
+      const parsed = new URL(normalizedHttp);
+      const useWss =
+        isPageHttps ||
+        wsBase.toLowerCase().startsWith('https://') ||
+        wsBase.toLowerCase().startsWith('wss://');
+      return `${useWss ? 'wss' : 'ws'}://${parsed.host}${normalized}`;
+    } catch {
+      // fall through to prefix handling
     }
-  } else if (!wsBase.startsWith('wss://')) {
+  }
+
+  if (!wsBase.startsWith('wss://') && !wsBase.startsWith('ws://')) {
     wsBase = `${isPageHttps ? 'wss' : 'ws'}://${wsBase}`;
+  } else if (isPageHttps && wsBase.startsWith('ws://')) {
+    wsBase = `wss://${wsBase.slice('ws://'.length)}`;
   }
 
   return `${wsBase}${normalized}`;
