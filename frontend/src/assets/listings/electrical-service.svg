@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F8F8F6"/>
+  <rect x="60" y="60" width="680" height="480" rx="20" fill="#FFFFFF" stroke="#E9E8E3" stroke-width="2"/>
+  <rect x="210" y="130" width="380" height="340" rx="14" fill="#F8F8F6" stroke="#202020" stroke-width="2.5"/>
+  <rect x="246" y="166" width="308" height="268" rx="8" fill="#FFFFFF" stroke="#E9E8E3" stroke-width="2"/>
+  <!-- Breaker switches -->
+  <rect x="282" y="206" width="96" height="34" rx="6" fill="#202020"/>
+  <rect x="342" y="212" width="28" height="22" rx="4" fill="#C5A46D"/>
+  <rect x="422" y="206" width="96" height="34" rx="6" fill="#202020"/>
+  <rect x="482" y="212" width="28" height="22" rx="4" fill="#C5A46D"/>
+
+  <rect x="282" y="264" width="96" height="34" rx="6" fill="#202020"/>
+  <rect x="342" y="270" width="28" height="22" rx="4" fill="#C5A46D"/>
+  <rect x="422" y="264" width="96" height="34" rx="6" fill="#202020"/>
+  <rect x="428" y="270" width="28" height="22" rx="4" fill="#E9E8E3"/>
+
+  <rect x="282" y="322" width="96" height="34" rx="6" fill="#202020"/>
+  <rect x="342" y="328" width="28" height="22" rx="4" fill="#C5A46D"/>
+  <rect x="422" y="322" width="96" height="34" rx="6" fill="#202020"/>
+  <rect x="482" y="328" width="28" height="22" rx="4" fill="#C5A46D"/>
+
+  <!-- Minimalist voltage bolt badge -->
+  <circle cx="400" cy="396" r="22" fill="#202020"/>
+  <path d="M402 384L393 397H401L398 408L407 395H399L402 384Z" fill="#C5A46D"/>
+</svg>

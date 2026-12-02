@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F8F8F6"/>
+  <rect x="60" y="60" width="680" height="480" rx="20" fill="#FFFFFF" stroke="#E9E8E3" stroke-width="2"/>
+  <!-- Minimalist camping tent silhouette -->
+  <line x1="150" y1="430" x2="650" y2="430" stroke="#202020" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M210 430L370 190L530 430H210Z" fill="#F8F8F6" stroke="#202020" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M370 190L465 430H590L455 215L370 190Z" fill="#FFFFFF" stroke="#202020" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M325 430L370 300L415 430H325Z" fill="#202020"/>
+  <circle cx="575" cy="175" r="28" fill="#C5A46D" opacity="0.9"/>
+</svg>

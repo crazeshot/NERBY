@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F8F8F6"/>
+  <rect x="60" y="60" width="680" height="480" rx="20" fill="#FFFFFF" stroke="#E9E8E3" stroke-width="2"/>
+  <rect x="220" y="140" width="360" height="320" rx="16" fill="#F8F8F6" stroke="#202020" stroke-width="2.5"/>
+  <!-- Wall bracket & level -->
+  <rect x="270" y="210" width="260" height="40" rx="8" fill="#FFFFFF" stroke="#202020" stroke-width="2.5"/>
+  <rect x="372" y="220" width="56" height="20" rx="4" fill="#C5A46D"/>
+  <circle cx="400" cy="230" r="5" fill="#202020"/>
+  <!-- Mounting bolts & tools -->
+  <circle cx="300" cy="315" r="24" fill="#FFFFFF" stroke="#202020" stroke-width="2.5"/>
+  <circle cx="300" cy="315" r="8" fill="#C5A46D"/>
+  <circle cx="500" cy="315" r="24" fill="#FFFFFF" stroke="#202020" stroke-width="2.5"/>
+  <circle cx="500" cy="315" r="8" fill="#C5A46D"/>
+  <path d="M350 385H450" stroke="#202020" stroke-width="3" stroke-linecap="round"/>
+  <path d="M370 408H430" stroke="#777777" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

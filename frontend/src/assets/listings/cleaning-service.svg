@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F8F8F6"/>
+  <rect x="60" y="60" width="680" height="480" rx="20" fill="#FFFFFF" stroke="#E9E8E3" stroke-width="2"/>
+  <!-- Surface line -->
+  <line x1="160" y1="430" x2="640" y2="430" stroke="#202020" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Minimalist spray bottle -->
+  <path d="M275 260C275 245 287 234 302 234H324C339 234 351 245 351 260L365 415C366 423 359 430 351 430H275C267 430 260 423 261 415L275 260Z" fill="#F8F8F6" stroke="#202020" stroke-width="2.5"/>
+  <rect x="296" y="198" width="34" height="36" rx="4" fill="#FFFFFF" stroke="#202020" stroke-width="2.5"/>
+  <path d="M286 198H358L372 180H292L286 198Z" fill="#202020"/>
+  <path d="M294 198L276 226" stroke="#C5A46D" stroke-width="4" stroke-linecap="round"/>
+  <rect x="284" y="308" width="58" height="64" rx="6" fill="#FFFFFF" stroke="#E9E8E3" stroke-width="2"/>
+  <circle cx="313" cy="340" r="10" fill="#C5A46D"/>
+  <!-- Folded linen towels -->
+  <rect x="415" y="366" width="150" height="30" rx="8" fill="#FFFFFF" stroke="#202020" stroke-width="2.5"/>
+  <rect x="415" y="398" width="150" height="32" rx="8" fill="#F8F8F6" stroke="#202020" stroke-width="2.5"/>
+  <rect x="430" y="336" width="120" height="28" rx="8" fill="#FFFFFF" stroke="#202020" stroke-width="2.5"/>
+  <!-- Subtle sparkle marks -->
+  <path d="M510 210L515 224L529 229L515 234L510 248L505 234L491 229L505 224L510 210Z" fill="#C5A46D"/>
+  <path d="M448 250L451 258L459 261L451 264L448 272L445 264L437 261L445 258L448 250Z" fill="#C5A46D"/>
+</svg>
